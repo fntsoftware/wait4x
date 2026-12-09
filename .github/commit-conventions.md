@@ -22,7 +22,7 @@ Do not edit the text in the "Squash and merge" dialog.
     <PR template notes and checklist, not in the changelog>
 
 - `subject`: imperative, lower case start, no trailing period.
-- `scope`: required, lower case, one word (`a-z`, `0-9`, `-`), e.g. `feat(lang): add Polish language`. It names the area the change is about, not the files it touches: a feature (`http`, `tcp`, `mysql`, `postgresql`) or a tool (`nix`, `docker`, `ci`, `deps`). If a change touches several areas, use the feature (`feat(http)` even if Go code, tests and docs change). If there is no single feature, use the service name (`wait4x`).
+- `scope`: required, lower case, one word (`a-z`, `0-9`, `-`). It names the area the change is about, not the files it touches: a feature or a tool (`helm`, `docker`, `ci`, `deps`). If a change touches several areas, use the feature. If there is no single feature, use the service name. Project scopes are listed under "Project specific" below.
 - Footers: one block directly above the `---` line, one line each, no blank lines between them. `Release-Note` is required and is the last line.
 - `---`: required, from `.github/pull_request_template.md`. Everything below it is left out of the changelog.
 - Jira key: `Jira: PLAT-1234` footer, one line per story, optional; never in the title or body.
@@ -54,6 +54,29 @@ Only: feat, fix, perf, refactor, docs, test, build, ci, chore, revert, style.
 - Write one for features and other important changes; `Release-Note: NONE` for chores and anything customers don't need to know.
 - No class names, file paths, internal component names, ticket keys.
 
+Wrong: `bugfix(docker): pin digest`, `fix: pin digest`, `up adapter`, `Fixed login.`, `feature(helm): …`, `Support/3.6`, `Revert "feat(…): …"`.
+
+## Rules for agents
+
+- Check the header against
+  `^(feat|fix|perf|refactor|docs|test|build|ci|chore|revert|style)\([a-z0-9-]+\)!?: [a-z].+$`
+- PR title = header of the whole change, not the last commit.
+- Before a PR is marked ready for review, rewrite its title and the text above `---` from the full diff. Keep everything below `---` unchanged.
+- Do not change backport PR titles.
+
+---
+
+# Project specific
+
+<!-- Everything above the line is the same in every repo. Everything below is for this project only: adapt it or drop it. -->
+
+Service name: `wait4x`
+
+## Scopes
+
+- Features: `http`, `tcp`, `dns`, `exec`, `mysql`, `postgresql`, `redis`, `mongodb`, `rabbitmq`, `kafka`, `influxdb`, `temporal`, `waiter`
+- Tools: `nix`, `docker`, `ci`, `deps`
+
 ## Examples
 
     feat(http): add opt-in h2c support for http:// URLs
@@ -70,26 +93,11 @@ Only: feat, fix, perf, refactor, docs, test, build, ci, chore, revert, style.
     Change-Type: improvement
     Release-Note: The postgresql command can wait until a given table exists.
 
-    chore(deps): bump grpc to 1.83.2
+    chore(deps): bump Alpine base image to 3.24.2
 
-    CVE: CVE-2026-84445 7.5
-    Release-Note: Updated gRPC in the wait4x image to 1.83.2.
+    CVE: CVE-2026-114938 9.8
+    Release-Note: Updated Alpine in the wait4x image to 3.24.2.
 
     chore(ci): pin actions to commit hashes
 
     Release-Note: NONE
-
-    feat(exec)!: run exec commands through a shell parser
-
-    BREAKING CHANGE: Quote arguments of exec commands the way a shell would.
-    Release-Note: The exec command now parses its command string like a shell.
-
-Wrong: `bugfix(docker): pin digest`, `fix: pin digest`, `up adapter`, `Fixed login.`, `feature(helm): …`, `Support/3.6`, `Revert "feat(…): …"`.
-
-## Rules for agents
-
-- Check the header against
-  `^(feat|fix|perf|refactor|docs|test|build|ci|chore|revert|style)\([a-z0-9-]+\)!?: [a-z].+$`
-- PR title = header of the whole change, not the last commit.
-- Before a PR is marked ready for review, rewrite its title and the text above `---` from the full diff. Keep everything below `---` unchanged.
-- Do not change backport PR titles.
