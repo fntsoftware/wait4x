@@ -5,3 +5,9 @@ coverage.out
 
 # Nix build results
 result
+
+# VS Code
+.vscode/
+
+# Claude Code
+.claude/settings.local.json
